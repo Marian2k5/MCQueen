@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M Beans, everything coffee marketplace</title>
+<style>
+:root{color-scheme:light dark;--bg:#eef3ef;--card:#fff;--ink:#14231c;--line:#c9d6ce;--a:#1f6b4a;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#101a15;--card:#18261f;--ink:#e8f0eb;--line:#31463b;--a:#7ad0a6;--on:#0d1a13}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:20px}h1{font-size:2.8rem;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-top:8px solid var(--a);border-radius:10px;padding:14px;margin:12px 0}
+img{max-width:100%}form{display:grid;gap:10px}
+input,textarea,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px}
+button{background:var(--a);color:var(--on);border:0;cursor:pointer}
+</style></head><body><main>
+<h1>M Beans</h1><p>Beans, machines, grinders, cups and anything else coffee, from sellers worldwide. Each seller handles their own delivery. Payment is agreed with the seller.</p>
+<h2>Shop</h2><div id="shop"></div>
+<h2>Sell on M Beans</h2>
+<p>Listing is free. M Beans keeps 5% of each sale. Send your details and we will reply on WhatsApp.</p>
+<form id="sell">
+<input name="Brand" placeholder="Brand name" required>
+<input name="Product" placeholder="Product name (beans, machine, cups and so on)" required>
+<input name="Country" placeholder="Your country" required>
+<input name="Price" type="number" min="1" step="0.01" placeholder="Price in USD" required>
+<textarea name="Area and delivery" placeholder="You deliver your own orders. Which areas do you cover, and what do you charge?" required></textarea>
+<button>Send on WhatsApp</button>
+</form>
+<p>Contact: <a href="https://wa.me/96170248849">+961 70 248 849</a></p>
+</main><script>
+const PHONE="96170248849";
+// Add approved coffees here, for example:
+// {name:"House Blend 250g", seller:"Brand name", price:10, photo:"blend.jpg"},
+const COFFEES=[
+];
+const send=t=>location.href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(t);
+const shop=document.getElementById("shop");
+if(!COFFEES.length)shop.innerHTML='<div class="card"><b>Coming soon.</b><br>We are signing up our first sellers.</div>';
+COFFEES.forEach(c=>{
+ const d=document.createElement("div");d.className="card";
+ if(c.photo){const i=new Image();i.src=c.photo;i.alt=c.name;d.append(i)}
+ const p=document.createElement("p");p.textContent=c.name+", "+c.seller+", $"+c.price;
+ const b=document.createElement("button");b.textContent="Order on WhatsApp";
+ b.onclick=()=>send("M Beans order: "+c.name+" from "+c.seller+", $"+c.price+" plus delivery.\nMy name and address: ");
+ d.append(p,b);shop.append(d)});
+document.getElementById("sell").onsubmit=e=>{e.preventDefault();
+ send("I want to sell on M Beans\n"+[...new FormData(e.target)].map(([k,v])=>k+": "+v).join("\n"))};
+</script></body></html>
